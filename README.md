@@ -1,4 +1,4 @@
-# Nursing Workforce DSS — Prototype v1
+# Nursing Project Talenta!
 
 Prototype frontend untuk progress presentation. Konten mengikuti konsep proposal:
 - Dashboard DSS
