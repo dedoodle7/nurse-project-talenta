@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nursing Workforce DSS — Prototype v1</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <div><strong>Nursing DSS</strong><small>AI Workforce Prototype</small></div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="units">◫ <span>Monitoring Unit</span></button>
+      <button class="nav-item" data-page="prediction">◒ <span>AI Prediction</span></button>
+      <button class="nav-item" data-page="matching">◎ <span>Competency Matching</span></button>
+      <button class="nav-item" data-page="redeployment">⇄ <span>Redeployment</span></button>
+    </nav>
+    <div class="sidebar-note">
+      <span class="demo-dot"></span>
+      <div><b>Prototype Mode</b><small>Data simulasi untuk progress presentation</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DECISION SUPPORT SYSTEM</p>
+        <h1 id="page-title">Dashboard</h1>
+      </div>
+      <div class="top-actions">
+        <span class="data-badge">● Simulated Data</span>
+        <button class="icon-btn" id="refreshBtn" title="Refresh simulated data">↻</button>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+
+    <section id="dashboard" class="page active-page">
+      <div class="hero">
+        <div>
+          <span class="pill warning">● 3 alerts membutuhkan perhatian</span>
+          <h2>Workforce overview</h2>
+          <p>Ringkasan kebutuhan dan distribusi tenaga perawat berdasarkan data simulasi.</p>
+        </div>
+        <button class="primary" data-go="redeployment">Lihat rekomendasi →</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span>Total Perawat</span><strong id="statNurses">128</strong><small>18 unit pelayanan</small></div>
+        <div class="stat-card"><span>Total Pasien</span><strong id="statPatients">287</strong><small>Daily census simulasi</small></div>
+        <div class="stat-card danger"><span>Unit Overload</span><strong id="statOverload">3</strong><small>Perlu evaluasi distribusi</small></div>
+        <div class="stat-card success"><span>Unit Normal</span><strong id="statNormal">12</strong><small>Dalam rentang kebutuhan</small></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><div><h3>Workload by Unit</h3><small>Indicative workload score</small></div><span class="legend"><i></i> Workload</span></div>
+          <div id="workloadChart" class="bar-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>AI Prediction</h3><small>Prediksi kebutuhan tenaga — simulasi</small></div><button class="text-btn" data-go="prediction">Detail →</button></div>
+          <div class="prediction-summary">
+            <div><span>Tomorrow</span><strong>+7.4%</strong><small>estimated demand</small></div>
+            <div class="forecast-line"><span style="height:35%"></span><span style="height:48%"></span><span style="height:42%"></span><span style="height:61%"></span><span style="height:70%"></span><span style="height:82%"></span><span style="height:91%"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h3>Priority Alerts</h3><small>Unit dengan gap tenaga terbesar</small></div><button class="text-btn" data-go="units">Semua unit →</button></div>
+        <div id="alertTable" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section id="units" class="page">
+      <div class="section-intro"><div><span class="eyebrow">MONITORING</span><h2>Monitoring Unit</h2><p>Pantau kebutuhan, ketersediaan, dan workload setiap unit.</p></div></div>
+      <div id="unitCards" class="unit-grid"></div>
+    </section>
+
+    <section id="prediction" class="page">
+      <div class="section-intro"><div><span class="eyebrow">MACHINE LEARNING OUTPUT</span><h2>AI Prediction</h2><p>Contoh tampilan output forecasting sebelum dataset/model aktual tersedia.</p></div><span class="data-badge">SIMULATION</span></div>
+      <div class="card disclaimer">⚠ <b>Prototype:</b> seluruh angka pada halaman ini adalah simulated data. Belum merupakan hasil training model ML aktual.</div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Predicted Patients</span><strong>306</strong><small>+6.6% vs today</small></div>
+        <div class="stat-card"><span>Required Nurses</span><strong>135</strong><small>system-estimated</small></div>
+        <div class="stat-card danger"><span>Projected Gap</span><strong>-7</strong><small>across priority units</small></div>
+        <div class="stat-card success"><span>Confidence</span><strong>—</strong><small>will be populated by model</small></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>7-Day Demand Forecast</h3><small>Simulated forecast curve</small></div></div>
+        <div id="forecastChart" class="forecast-chart"></div>
+      </div>
+    </section>
+
+    <section id="matching" class="page">
+      <div class="section-intro"><div><span class="eyebrow">COMPETENCY-AWARE</span><h2>Competency Matching</h2><p>Simulasi pencocokan profil perawat dengan kebutuhan ICU.</p></div></div>
+      <div class="matching-layout">
+        <div class="card">
+          <div class="card-head"><div><h3>Target Unit: ICU</h3><small>Required competency profile</small></div><span class="pill danger">Gap: 3</span></div>
+          <div class="requirements">
+            <span>PK III+</span><span>ICU Certified</span><span>ACLS</span><span>Available Shift</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Candidate Ranking</h3><small>Illustrative matching score</small></div></div>
+          <div id="candidateList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="redeployment" class="page">
+      <div class="section-intro"><div><span class="eyebrow">DECISION & OPTIMIZATION</span><h2>Redeployment Recommendation</h2><p>Rekomendasi simulasi yang mempertimbangkan kecocokan kompetensi dan constraint operasional.</p></div></div>
+      <div class="recommendation-banner"><div><span class="pill danger">● OVERLOAD</span><h2>ICU membutuhkan tambahan 3 perawat</h2><p>Current 9 · Required 12 · Gap −3</p></div><div class="recommend-score"><small>Optimization status</small><strong>Feasible</strong></div></div>
+      <div id="recommendations" class="recommendation-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
