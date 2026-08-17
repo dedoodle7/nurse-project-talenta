@@ -13,7 +13,7 @@ Angka pada prototype adalah DATA SIMULASI. Belum merupakan hasil training machin
 ## Menjalankan
 Tidak membutuhkan backend. Cukup buka `index.html` di browser.
 
-## Tahap berikutnya
+## Rencana untuk Tahap berikutnya
 1. Ganti `js/mock-data.js` dengan data/API aktual.
 2. Integrasikan model Python ML melalui REST API.
 3. Tambahkan database dan authentication.
